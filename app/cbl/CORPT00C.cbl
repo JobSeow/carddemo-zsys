@@ -81,13 +81,13 @@
        01 JOB-DATA.
         02 JOB-DATA-1.
          05 FILLER                     PIC X(80) VALUE
-         "//TRNRPT00 JOB 'TRAN REPORT',CLASS=A,MSGCLASS=0,".
+         "//MATEARRT JOB 'TRAN REPORT',CLASS=A,MSGCLASS=0,".
          05 FILLER                     PIC X(80) VALUE
          "// NOTIFY=&SYSUID".
          05 FILLER                     PIC X(80) VALUE
          "//*".
          05 FILLER                     PIC X(80) VALUE
-         "//JOBLIB JCLLIB ORDER=('AWS.M2.CARDDEMO.PROC')".
+         "//JOBLIB JCLLIB ORDER=('MATEAR.CARDDEMO.PROC')".
          05 FILLER                     PIC X(80) VALUE
          "//*".
          05 FILLER                     PIC X(80) VALUE
