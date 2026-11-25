@@ -1,5 +1,5 @@
-//DUSRSECJ JOB 'DEF USRSEC FILE',REGION=8M,CLASS=A,
-//      MSGCLASS=H,NOTIFY=&SYSUID
+//MATEARU JOB 'DEF USRSEC FILE',REGION=8M,CLASS=A,
+//      MSGCLASS=X,NOTIFY=&SYSUID
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -22,8 +22,8 @@
 //*
 //PREDEL  EXEC PGM=IEFBR14
 //*
-//DD01     DD DSN=AWS.M2.CARDDEMO.USRSEC.PS,
-//            DISP=(MOD,DELETE,DELETE)
+//DD01     DD DSN=MATEAR.CARDDEMO.USRSEC.PS,
+//            DISP=(MOD,DELETE,DELETE),SPACE=(TRK,1)
 //*
 //*-------------------------------------------------------------------*
 //* CREATE USER SECURITY FILE (PS) FROM IN-STREAM DATA
@@ -43,10 +43,10 @@ USER0003LAURITZ             ALME                PASSWORDU
 USER0004AVERARDO            MAZZI               PASSWORDU
 USER0005LEE                 TING                PASSWORDU
 /*
-//SYSUT2   DD DSN=AWS.M2.CARDDEMO.USRSEC.PS,
+//SYSUT2   DD DSN=MATEAR.CARDDEMO.USRSEC.PS,
 //            DISP=(NEW,CATLG,DELETE),
 //            DCB=(LRECL=80,RECFM=FB,DSORG=PS,BLKSIZE=0),
-//            UNIT=SYSAD,SPACE=(TRK,(10,5),RLSE)
+//            UNIT=SYSDA,SPACE=(TRK,(10,5),RLSE)
 //*
 //SYSPRINT DD SYSOUT=*
 //SYSIN    DD DUMMY
@@ -59,9 +59,9 @@ USER0005LEE                 TING                PASSWORDU
 //*
 //SYSPRINT DD  SYSOUT=*
 //SYSIN    DD  *
- DELETE                  AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS
+ DELETE                  MATEAR.CARDDEMO.USRSEC.VSAM.KSDS
  SET       MAXCC = 0
- DEFINE    CLUSTER (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS)    -
+ DEFINE    CLUSTER (NAME(MATEAR.CARDDEMO.USRSEC.VSAM.KSDS)    -
                     KEYS(8,0)                                 -
                     RECORDSIZE(80,80)                         -
                     REUSE                                     -
@@ -69,8 +69,8 @@ USER0005LEE                 TING                PASSWORDU
                     TRACKS(45,15)                             -
                     FREESPACE(10,15)                          -
                     CISZ(8192))                               -
-           DATA    (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS.DAT)) -
-           INDEX   (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS.IDX))
+           DATA    (NAME(MATEAR.CARDDEMO.USRSEC.VSAM.KSDS.DAT)) -
+           INDEX   (NAME(MATEAR.CARDDEMO.USRSEC.VSAM.KSDS.IDX))
 /*
 //*
 //*-------------------------------------------------------------------*
@@ -79,8 +79,8 @@ USER0005LEE                 TING                PASSWORDU
 //*
 //STEP03  EXEC PGM=IDCAMS
 //*
-//IN       DD  DSN=AWS.M2.CARDDEMO.USRSEC.PS,DISP=SHR
-//OUT      DD  DSN=AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS,DISP=SHR
+//IN       DD  DSN=MATEAR.CARDDEMO.USRSEC.PS,DISP=SHR
+//OUT      DD  DSN=MATEAR.CARDDEMO.USRSEC.VSAM.KSDS,DISP=SHR
 //SYSOUT   DD  SYSOUT=*
 //SYSPRINT DD  SYSOUT=*
 //SYSIN    DD  *

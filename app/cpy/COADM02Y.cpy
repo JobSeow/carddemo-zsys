@@ -26,22 +26,22 @@
 002600     10 FILLER                        PIC 9(02) VALUE 1.          00260000
 002700     10 FILLER                        PIC X(35) VALUE             00270000
 002800         'User List (Security)               '.                   00280000
-002900     10 FILLER                        PIC X(08) VALUE 'COUSR00C'. 00290000
+002900     10 FILLER                        PIC X(08) VALUE 'MARUSR0C'. 00290000
 003000                                                                  00300000
 003100     10 FILLER                        PIC 9(02) VALUE 2.          00310000
 003200     10 FILLER                        PIC X(35) VALUE             00320000
 003300         'User Add (Security)                '.                   00330000
-003400     10 FILLER                        PIC X(08) VALUE 'COUSR01C'. 00340000
+003400     10 FILLER                        PIC X(08) VALUE 'MARUSR1C'. 00340000
 003500                                                                  00350000
 003600     10 FILLER                        PIC 9(02) VALUE 3.          00360000
 003700     10 FILLER                        PIC X(35) VALUE             00370000
 003800         'User Update (Security)             '.                   00380000
-003900     10 FILLER                        PIC X(08) VALUE 'COUSR02C'. 00390000
+003900     10 FILLER                        PIC X(08) VALUE 'MARUSR2C'. 00390000
 004000                                                                  00400000
 004100     10 FILLER                        PIC 9(02) VALUE 4.          00410000
 004200     10 FILLER                        PIC X(35) VALUE             00420000
 004300         'User Delete (Security)             '.                   00430000
-004400     10 FILLER                        PIC X(08) VALUE 'COUSR03C'. 00440000
+004400     10 FILLER                        PIC X(08) VALUE 'MARUSR3C'. 00440000
 004500*    Option added for Db2 V1 release start                        00450002
 004600     10 FILLER                        PIC 9(02) VALUE 5.          00460000
 004700     10 FILLER                        PIC X(35) VALUE             00470000
