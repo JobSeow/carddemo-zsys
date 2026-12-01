@@ -1,5 +1,6 @@
-//READCUST JOB 'Read Customer Data file',CLASS=A,MSGCLASS=0,
+//MATEARRU JOB 'Read Customer Data file',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -20,9 +21,9 @@
 //* *******************************************************************
 //STEP05 EXEC PGM=CBCUS01C
 //STEPLIB  DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.LOADLIB
+//         DSN=MATEAR.CARDDEMO.LOADLIB
 //CUSTFILE DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+//         DSN=MATEAR.CARDDEMO.CUSTDATA.VSAM.KSDS
 //SYSOUT   DD SYSOUT=*
 //SYSPRINT DD SYSOUT=*
 //*

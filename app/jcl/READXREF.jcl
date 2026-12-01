@@ -1,5 +1,6 @@
-//READXREF JOB 'Read Cross Ref file',CLASS=A,MSGCLASS=0,
+//MATEARRX JOB 'Read Cross Ref file',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -21,9 +22,9 @@
 //* *******************************************************************         
 //STEP05 EXEC PGM=CBACT03C                                                      
 //STEPLIB  DD DISP=SHR,                                                         
-//         DSN=AWS.M2.CARDDEMO.LOADLIB                                          
+//         DSN=MATEAR.CARDDEMO.LOADLIB
 //XREFFILE DD DISP=SHR,                                                         
-//         DSN=AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS                               
+//         DSN=MATEAR.CARDDEMO.CARDXREF.VSAM.KSDS
 //SYSOUT   DD SYSOUT=*                                                          
 //SYSPRINT DD SYSOUT=*                                                          
 //*

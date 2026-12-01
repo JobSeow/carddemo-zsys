@@ -1,5 +1,6 @@
-//TCATBALF JOB 'DEFINE TRANCAT BAL',CLASS=A,MSGCLASS=0,                         
+//MATEARTB JOB 'DEFINE TRANCAT BAL',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID          
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -22,7 +23,7 @@
 //STEP05 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
-   DELETE AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS -                                  
+   DELETE MATEAR.CARDDEMO.TCATBALF.VSAM.KSDS -
           CLUSTER                                                               
    SET    MAXCC = 0                                                             
 /*                                                                              
@@ -33,19 +34,17 @@
 //STEP10 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
-   DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS) -                   
-          CYLINDERS(1 5) -                                                      
-          VOLUMES(AWSHJ1 -                                                      
-          ) -                                                                   
+   DEFINE CLUSTER (NAME(MATEAR.CARDDEMO.TCATBALF.VSAM.KSDS) -
+          TRACKS(15 75) -
           KEYS(17 0) -                                                          
           RECORDSIZE(50 50) -                                                   
           SHAREOPTIONS(2 3) -                                                   
           ERASE -                                                               
           INDEXED -                                                             
           ) -                                                                   
-          DATA (NAME(AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS.DATA) -                 
+          DATA (NAME(MATEAR.CARDDEMO.TCATBALF.VSAM.KSDS.DATA) -
           ) -                                                                   
-          INDEX (NAME(AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS.INDEX) -               
+          INDEX (NAME(MATEAR.CARDDEMO.TCATBALF.VSAM.KSDS.INDEX) -
           )                                                                     
 /*                                                                              
 //* *******************************************************************         
@@ -54,9 +53,9 @@
 //STEP15 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //TCATBAL DD DISP=SHR,                                                          
-//         DSN=AWS.M2.CARDDEMO.TCATBALF.PS                                      
+//         DSN=MATEAR.CARDDEMO.TCATBALF.PS
 //TCATBALV DD DISP=OLD,                                                         
-//         DSN=AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS                               
+//         DSN=MATEAR.CARDDEMO.TCATBALF.VSAM.KSDS
 //SYSIN    DD   *                                                               
    REPRO INFILE(TCATBAL) OUTFILE(TCATBALV)                                      
 /*                                                                              

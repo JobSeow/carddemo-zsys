@@ -1,5 +1,6 @@
-//OPENFIL JOB 'Open files in CICS',CLASS=A,MSGCLASS=0,
+//MATEAROP JOB 'Open files in CICS',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -23,11 +24,11 @@
 //ISFOUT DD SYSOUT=*                                                            
 //CMDOUT DD SYSOUT=*                                                            
 //ISFIN  DD *                                                                   
- /F CICSAWSA,'CEMT SET FIL(TRANSACT ) OPE'                                      
- /F CICSAWSA,'CEMT SET FIL(CCXREF ) OPE'                                        
- /F CICSAWSA,'CEMT SET FIL(ACCTDAT ) OPE'                                       
- /F CICSAWSA,'CEMT SET FIL(CXACAIX ) OPE'                                       
- /F CICSAWSA,'CEMT SET FIL(USRSEC ) OPE'                                       
+ /F CICSTS61,'CEMT SET FIL(MARTRAN) OPE'
+ /F CICSTS61,'CEMT SET FIL(MARXREF) OPE'
+ /F CICSTS61,'CEMT SET FIL(MARACCT) OPE'
+ /F CICSTS61,'CEMT SET FIL(MARXAIX) OPE'
+ /F CICSTS61,'CEMT SET FIL(MARUSEC) OPE'
 /*      
 //*
 //* Ver: CardDemo_v1.0-15-g27d6c6f-68 Date: 2022-07-19 23:23:06 CDT

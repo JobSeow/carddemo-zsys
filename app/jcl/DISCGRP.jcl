@@ -1,5 +1,6 @@
-//DISCGRP JOB 'DEFINE DISCLOSURE GROUP FILE',CLASS=A,MSGCLASS=0,                
+//MATEARDG JOB 'DEFINE DISCLOSURE GROUP FILE',CLASS=A,MSGCLASS=X,
 //  NOTIFY=&SYSUID                                                
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -22,7 +23,7 @@
 //STEP05 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
-   DELETE AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS -                                   
+   DELETE MATEAR.CARDDEMO.DISCGRP.VSAM.KSDS -
           CLUSTER                                                               
    SET    MAXCC = 0                                                             
 /*                                                                              
@@ -33,19 +34,17 @@
 //STEP10 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
-   DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS) -                    
-          CYLINDERS(1 5) -                                                      
-          VOLUMES(AWSHJ1 -                                                      
-          ) -                                                                   
+   DEFINE CLUSTER (NAME(MATEAR.CARDDEMO.DISCGRP.VSAM.KSDS) -
+          TRACKS(15 75) -
           KEYS(16 0) -                                                          
           RECORDSIZE(50 50) -                                                   
           SHAREOPTIONS(2 3) -                                                   
           ERASE -                                                               
           INDEXED -                                                             
           ) -                                                                   
-          DATA (NAME(AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS.DATA) -                  
+          DATA (NAME(MATEAR.CARDDEMO.DISCGRP.VSAM.KSDS.DATA) -
           ) -                                                                   
-          INDEX (NAME(AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS.INDEX) -                
+          INDEX (NAME(MATEAR.CARDDEMO.DISCGRP.VSAM.KSDS.INDEX) -
           )                                                                     
 /*                                                                              
 //* *******************************************************************         
@@ -54,9 +53,9 @@
 //STEP15 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //DISCGRP DD DISP=SHR,                                                          
-//         DSN=AWS.M2.CARDDEMO.DISCGRP.PS                                       
+//         DSN=MATEAR.CARDDEMO.DISCGRP.PS
 //DISCVSAM DD DISP=OLD,                                                         
-//         DSN=AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS                                
+//         DSN=MATEAR.CARDDEMO.DISCGRP.VSAM.KSDS
 //SYSIN    DD   *                                                               
    REPRO INFILE(DISCGRP) OUTFILE(DISCVSAM)                                      
 /*                                                                              

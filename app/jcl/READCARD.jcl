@@ -1,5 +1,6 @@
-//READCARD JOB 'READCARD',CLASS=A,MSGCLASS=0,                                   
+//MATEARRC JOB 'READCARD',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID                
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -21,9 +22,9 @@
 //* *******************************************************************         
 //STEP05 EXEC PGM=CBACT02C                                                      
 //STEPLIB  DD DISP=SHR,                                                         
-//         DSN=AWS.M2.CARDDEMO.LOADLIB                                          
+//         DSN=MATEAR.CARDDEMO.LOADLIB
 //CARDFILE DD DISP=SHR,                                                         
-//         DSN=AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS                               
+//         DSN=MATEAR.CARDDEMO.CARDDATA.VSAM.KSDS
 //SYSOUT   DD SYSOUT=*                                                          
 //SYSPRINT DD SYSOUT=*                                                          
 //*

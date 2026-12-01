@@ -1,5 +1,6 @@
-//TRANBKP JOB 'REPRO and Delete Transaction Master',CLASS=A,MSGCLASS=0,         
+//MATEARBK JOB 'Backup Transaction Master',CLASS=A,MSGCLASS=X,
 //  NOTIFY=&SYSUID                    
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -16,31 +17,31 @@
 //* either express or implied. See the License for the specific     
 //* language governing permissions and limitations under the License
 //******************************************************************
-//JOBLIB JCLLIB ORDER=('AWS.M2.CARDDEMO.PROC')                                  
+//JOBLIB JCLLIB ORDER=('MATEAR.CARDDEMO.PROC')
 //* *******************************************************************        
 //* Repro the processed transaction file                                       
 //* *******************************************************************         
 //STEP05R EXEC PROC=REPROC,                                                     
-// CNTLLIB=AWS.M2.CARDDEMO.CNTL                                                 
+// CNTLLIB=MATEAR.CARDDEMO.CTL
 //*                                                                             
 //PRC001.FILEIN  DD DISP=SHR,                                                   
-//        DSN=AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS                                
+//        DSN=MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS
 //*                                                                             
 //PRC001.FILEOUT DD DISP=(NEW,CATLG,DELETE),                                    
 //        UNIT=SYSDA,                                                           
 //        DCB=(LRECL=350,RECFM=FB,BLKSIZE=0),                                   
-//        SPACE=(CYL,(1,1),RLSE),                                               
-//        DSN=AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)                                 
+//        SPACE=(TRK,(15,15),RLSE),
+//        DSN=MATEAR.CARDDEMO.TRANSACT.BKUP(+1)
 //* *******************************************************************         
 //* DELETE TRANSACATION MASTER VSAM FILE IF ONE ALREADY EXISTS                  
 //* *******************************************************************         
 //STEP05 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
-   DELETE AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS -                                  
+   DELETE MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS -
           CLUSTER                                                               
    IF MAXCC LE 08 THEN SET MAXCC = 0                                            
-   DELETE AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX -                                   
+   DELETE MATEAR.CARDDEMO.TRANSACT.VSAM.AIX -
           ALTERNATEINDEX                                                        
    IF MAXCC LE 08 THEN SET MAXCC = 0                                            
 /*                                                                              
@@ -51,19 +52,17 @@
 //STEP10 EXEC PGM=IDCAMS,COND=(4,LT)                                            
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
-   DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS) -                   
-          CYLINDERS(1 5) -                                                      
-          VOLUMES(AWSHJ1 -                                                      
-          ) -                                                                   
+   DEFINE CLUSTER (NAME(MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS) -
+          TRACKS(15 75) -
           KEYS(16 0) -                                                          
           RECORDSIZE(350 350) -                                                 
           SHAREOPTIONS(2 3) -                                 
           ERASE -                                                               
           INDEXED -                                                             
           ) -                                                                   
-          DATA (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS.DATA) -                 
+          DATA (NAME(MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS.DATA) -
           ) -                                                                   
-          INDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS.INDEX) -               
+          INDEX (NAME(MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS.INDEX) -
           )                                                                     
 /*                                                                              
 //*

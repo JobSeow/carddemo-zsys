@@ -1,5 +1,6 @@
-//COMBTRAN JOB 'COMBINE TRANSACTIONS',CLASS=A,MSGCLASS=0,                  
+//MATEARCB JOB 'COMBINE TRANSACTIONS',CLASS=A,MSGCLASS=X,
 //  NOTIFY=&SYSUID    
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -21,9 +22,9 @@
 //* *******************************************************************         
 //STEP05R  EXEC PGM=SORT                                                        
 //SORTIN   DD DISP=SHR,                                                         
-//         DSN=AWS.M2.CARDDEMO.TRANSACT.BKUP(0)                                
+//         DSN=MATEAR.CARDDEMO.TRANSACT.BKUP(0)
 //         DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.SYSTRAN(0)                                
+//         DSN=MATEAR.CARDDEMO.SYSTRAN(0)
 //SYMNAMES DD *                                                                 
 TRAN-ID,1,16,CH                                                         
 //SYSIN    DD *                                                                 
@@ -33,17 +34,17 @@ TRAN-ID,1,16,CH
 //SORTOUT  DD DISP=(NEW,CATLG,DELETE),                                          
 //         UNIT=SYSDA,                                                          
 //         DCB=(*.SORTIN),                                                      
-//         SPACE=(CYL,(1,1),RLSE),                                              
-//         DSN=AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)                            
+//         SPACE=(TRK,(15,15),RLSE),
+//         DSN=MATEAR.CARDDEMO.TRANSACT.COMBINED(+1)
 //* *******************************************************************         
 //* Load combined file to transaction master
 //* *******************************************************************         
 //STEP10 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //TRANSACT DD DISP=SHR,                                                         
-//         DSN=AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)                            
+//         DSN=MATEAR.CARDDEMO.TRANSACT.COMBINED(+1)
 //TRANVSAM DD DISP=SHR,                                                         
-//         DSN=AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS                               
+//         DSN=MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS
 //SYSIN    DD   *                                                               
    REPRO INFILE(TRANSACT) OUTFILE(TRANVSAM)                                     
 /*                                                                              
