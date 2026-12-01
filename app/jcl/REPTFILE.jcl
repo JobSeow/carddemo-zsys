@@ -1,5 +1,6 @@
-//REPTFILE JOB 'DEF GDG FOR REPORT FILE',                                       
-// CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID      
+//MATEARG3 JOB 'DEF GDG FOR REPORT FILE',
+// CLASS=A,MSGCLASS=X,NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -23,7 +24,7 @@
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
    DEFINE GENERATIONDATAGROUP -                                                 
-   (NAME(AWS.M2.CARDDEMO.TRANREPT) -                                            
+   (NAME(MATEAR.CARDDEMO.TRANREPT) -
     LIMIT(10) -                                                                 
    )                                                                            
 /*                                                                              

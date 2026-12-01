@@ -1,5 +1,6 @@
-//WAITSTEP JOB 'WAIT STEP',CLASS=A,MSGCLASS=0,
+//MATEARWT JOB 'WAIT STEP',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.
 //* All Rights Reserved.
@@ -19,9 +20,9 @@
 //* *******************************************************************
 //* WAIT FOR CENTISECONDS IN THE PARM EG: 00003600  = 36 SECONDS
 //* *******************************************************************
-//WAIT     EXEC PGM=COBSWAIT                                            00040001
-//STEPLIB  DD DSN=AWS.M2.CARDDEMO.LOADLIB,DISP=SHR                      00050000
-//SYSOUT DD SYSOUT=*                                                    00060000
-//SYSIN    DD *                                                         00070000
+//WAIT     EXEC PGM=COBSWAIT
+//STEPLIB  DD DSN=MATEAR.CARDDEMO.LOADLIB,DISP=SHR
+//SYSOUT DD SYSOUT=*
+//SYSIN    DD *
 00003600      VALUE IN CENTISECONDS                                     00080000
-/*                                                                      00080000
+/*

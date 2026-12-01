@@ -1,4 +1,5 @@
-//DALYREJS JOB 'DEF GDG FOR REJS',CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID     
+//MATEARG2 JOB 'DEF GDG FOR REJS',CLASS=A,MSGCLASS=X,NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -22,7 +23,7 @@
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
    DEFINE GENERATIONDATAGROUP -                                                 
-   (NAME(AWS.M2.CARDDEMO.DALYREJS) -                                            
+   (NAME(MATEAR.CARDDEMO.DALYREJS) -
     LIMIT(5) -                                                                  
     SCRATCH -                                                                   
    )                                                                            

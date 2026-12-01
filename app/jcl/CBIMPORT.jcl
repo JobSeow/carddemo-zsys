@@ -1,5 +1,6 @@
-//CBIMPORT JOB 'Import CARDDEMO Data',CLASS=A,MSGCLASS=0,               
+//MATEARIM JOB 'Import CARDDEMO Data',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -21,32 +22,32 @@
 //* *******************************************************************
 //STEP01 EXEC PGM=CBIMPORT
 //STEPLIB  DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.LOADLIB
+//         DSN=MATEAR.CARDDEMO.LOADLIB
 //*
 //* INPUT EXPORT FILE
 //*
 //EXPFILE  DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.EXPORT.DATA
+//         DSN=MATEAR.CARDDEMO.EXPORT.DATA
 //*
 //* OUTPUT NORMALIZED FILES
 //*
 //CUSTOUT  DD DISP=(NEW,CATLG,DELETE),
-//         DSN=AWS.M2.CARDDEMO.CUSTDATA.IMPORT,
+//         DSN=MATEAR.CARDDEMO.CUSTDATA.IMPORT,
 //         UNIT=SYSDA,
 //         SPACE=(TRK,(50,25),RLSE),
 //         DCB=(RECFM=FB,LRECL=500,BLKSIZE=0)
 //ACCTOUT  DD DISP=(NEW,CATLG,DELETE),
-//         DSN=AWS.M2.CARDDEMO.ACCTDATA.IMPORT,
+//         DSN=MATEAR.CARDDEMO.ACCTDATA.IMPORT,
 //         UNIT=SYSDA,
 //         SPACE=(TRK,(50,25),RLSE),
 //         DCB=(RECFM=FB,LRECL=300,BLKSIZE=0)
 //XREFOUT  DD DISP=(NEW,CATLG,DELETE),
-//         DSN=AWS.M2.CARDDEMO.CARDXREF.IMPORT,
+//         DSN=MATEAR.CARDDEMO.CARDXREF.IMPORT,
 //         UNIT=SYSDA,
 //         SPACE=(TRK,(25,10),RLSE),
 //         DCB=(RECFM=FB,LRECL=50,BLKSIZE=0)
 //TRNXOUT  DD DISP=(NEW,CATLG,DELETE),
-//         DSN=AWS.M2.CARDDEMO.TRANSACT.IMPORT,
+//         DSN=MATEAR.CARDDEMO.TRANSACT.IMPORT,
 //         UNIT=SYSDA,
 //         SPACE=(TRK,(100,50),RLSE),
 //         DCB=(RECFM=FB,LRECL=350,BLKSIZE=0)
@@ -54,7 +55,7 @@
 //* ERROR OUTPUT FILE
 //*
 //ERROUT   DD DISP=(NEW,CATLG,DELETE),
-//         DSN=AWS.M2.CARDDEMO.IMPORT.ERRORS,
+//         DSN=MATEAR.CARDDEMO.IMPORT.ERRORS,
 //         UNIT=SYSDA,
 //         SPACE=(TRK,(10,5),RLSE),
 //         DCB=(RECFM=FB,LRECL=132,BLKSIZE=0)

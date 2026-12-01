@@ -1,5 +1,6 @@
-//ESDSRRDS JOB 'DEF ESDS RRDS  ',REGION=8M,CLASS=A,
-//      MSGCLASS=H,NOTIFY=&SYSUID
+//MATEARES JOB 'DEF ESDS RRDS  ',REGION=8M,CLASS=A,
+//      MSGCLASS=X,NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.
 //* All Rights Reserved.
@@ -23,7 +24,7 @@
 //*
 //PREDEL  EXEC PGM=IEFBR14
 //*
-//DD01     DD DSN=AWS.M2.CARDDEMO.ESDSRRDS.PS,
+//DD01     DD DSN=MATEAR.CARDDEMO.ESDSRRDS.PS,
 //            DISP=(MOD,DELETE,DELETE)
 //*
 //*-------------------------------------------------------------------*
@@ -44,10 +45,10 @@ USER0003LAURITZ             ALME                PASSWORDU
 USER0004AVERARDO            MAZZI               PASSWORDU
 USER0005LEE                 TING                PASSWORDU
 /*
-//SYSUT2   DD DSN=AWS.M2.CARDDEMO.ESDSRRDS.PS,
+//SYSUT2   DD DSN=MATEAR.CARDDEMO.ESDSRRDS.PS,
 //            DISP=(NEW,CATLG,DELETE),
 //            DCB=(LRECL=80,RECFM=FB,DSORG=PS,BLKSIZE=0),
-//            UNIT=SYSAD,SPACE=(TRK,(10,5),RLSE)
+//            UNIT=SYSDA,SPACE=(TRK,(10,5),RLSE)
 //*
 //SYSPRINT DD SYSOUT=*
 //SYSIN    DD DUMMY
@@ -60,16 +61,16 @@ USER0005LEE                 TING                PASSWORDU
 //*
 //SYSPRINT DD  SYSOUT=*
 //SYSIN    DD  *
- DELETE                  AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS
+ DELETE                  MATEAR.CARDDEMO.USRSEC.VSAM.ESDS
  SET       MAXCC = 0
- DEFINE    CLUSTER (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS)    -
+ DEFINE    CLUSTER (NAME(MATEAR.CARDDEMO.USRSEC.VSAM.ESDS)    -
                     RECORDSIZE(80,80)                         -
                     REUSE                                     -
                     NONINDEXED                                -
                     TRACKS(45,15)                             -
                     FREESPACE(10,15)                          -
                     CISZ(8192))                               -
-           DATA    (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS.DAT))
+           DATA    (NAME(MATEAR.CARDDEMO.USRSEC.VSAM.ESDS.DAT))
 /*
 //*
 //*-------------------------------------------------------------------*
@@ -78,8 +79,8 @@ USER0005LEE                 TING                PASSWORDU
 //*
 //STEP03  EXEC PGM=IDCAMS
 //*
-//IN       DD  DSN=AWS.M2.CARDDEMO.ESDSRRDS.PS,DISP=SHR
-//OUT      DD  DSN=AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS,DISP=SHR
+//IN       DD  DSN=MATEAR.CARDDEMO.ESDSRRDS.PS,DISP=SHR
+//OUT      DD  DSN=MATEAR.CARDDEMO.USRSEC.VSAM.ESDS,DISP=SHR
 //SYSOUT   DD  SYSOUT=*
 //SYSPRINT DD  SYSOUT=*
 //SYSIN    DD  *
@@ -94,16 +95,16 @@ USER0005LEE                 TING                PASSWORDU
 //*
 //SYSPRINT DD  SYSOUT=*
 //SYSIN    DD  *
- DELETE                  AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS
+ DELETE                  MATEAR.CARDDEMO.USRSEC.VSAM.RRDS
  SET       MAXCC = 0
- DEFINE    CLUSTER (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS)    -
+ DEFINE    CLUSTER (NAME(MATEAR.CARDDEMO.USRSEC.VSAM.RRDS)    -
                     RECORDSIZE(80,80)                         -
                     REUSE                                     -
                     NUMBERED                                  -
                     TRACKS(45,15)                             -
                     FREESPACE(10,15)                          -
                     CISZ(8192))                               -
-           DATA    (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS.DAT))
+           DATA    (NAME(MATEAR.CARDDEMO.USRSEC.VSAM.RRDS.DAT))
 /*
 //*
 //*-------------------------------------------------------------------*
@@ -112,8 +113,8 @@ USER0005LEE                 TING                PASSWORDU
 //*
 //STEP05  EXEC PGM=IDCAMS
 //*
-//IN       DD  DSN=AWS.M2.CARDDEMO.ESDSRRDS.PS,DISP=SHR
-//OUT      DD  DSN=AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS,DISP=SHR
+//IN       DD  DSN=MATEAR.CARDDEMO.ESDSRRDS.PS,DISP=SHR
+//OUT      DD  DSN=MATEAR.CARDDEMO.USRSEC.VSAM.RRDS,DISP=SHR
 //SYSOUT   DD  SYSOUT=*
 //SYSPRINT DD  SYSOUT=*
 //SYSIN    DD  *

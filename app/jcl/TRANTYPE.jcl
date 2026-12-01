@@ -1,5 +1,6 @@
-//TRANTYPE JOB 'DEFINE TRAN TYPE',                                              
-// CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID           
+//MATEARTT JOB 'DEFINE TRAN TYPE',
+// CLASS=A,MSGCLASS=X,NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -22,7 +23,7 @@
 //STEP05 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
-   DELETE AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS -                                  
+   DELETE MATEAR.CARDDEMO.TRANTYPE.VSAM.KSDS -
           CLUSTER                                                               
    SET    MAXCC = 0                                                             
 /*                                                                              
@@ -33,19 +34,17 @@
 //STEP10 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
-   DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS) -                   
-          CYLINDERS(1 5) -                                                      
-          VOLUMES(AWSHJ1 -                                                      
-          ) -                                                                   
+   DEFINE CLUSTER (NAME(MATEAR.CARDDEMO.TRANTYPE.VSAM.KSDS) -
+          TRACKS(15 75) -
           KEYS(2 0) -                                                           
           RECORDSIZE(60 60) -                                                   
           SHAREOPTIONS(1 4) -                                                   
           ERASE -                                                               
           INDEXED -                                                             
           ) -                                                                   
-          DATA (NAME(AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS.DATA) -                 
+          DATA (NAME(MATEAR.CARDDEMO.TRANTYPE.VSAM.KSDS.DATA) -
           ) -                                                                   
-          INDEX (NAME(AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS.INDEX) -               
+          INDEX (NAME(MATEAR.CARDDEMO.TRANTYPE.VSAM.KSDS.INDEX) -
           )                                                                     
 /*                                                                              
 //* *******************************************************************         
@@ -54,9 +53,9 @@
 //STEP15 EXEC PGM=IDCAMS                                                        
 //SYSPRINT DD   SYSOUT=*                                                        
 //TRANTYPE DD DISP=SHR,                                                         
-//         DSN=AWS.M2.CARDDEMO.TRANTYPE.PS                                      
+//         DSN=MATEAR.CARDDEMO.TRANTYPE.PS
 //TTYPVSAM DD DISP=OLD,                                                         
-//         DSN=AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS                               
+//         DSN=MATEAR.CARDDEMO.TRANTYPE.VSAM.KSDS
 //SYSIN    DD   *                                                               
    REPRO INFILE(TRANTYPE) OUTFILE(TTYPVSAM)                                     
 /*                                                                              

@@ -1,5 +1,6 @@
-//CBEXPORT JOB 'Export Customer Data for Migration',CLASS=A,MSGCLASS=0,
+//MATEAREX JOB 'Export Customer Data for Migration',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -24,43 +25,43 @@
 //STEP01   EXEC PGM=IDCAMS
 //SYSPRINT DD SYSOUT=*
 //SYSIN    DD *
-  DELETE AWS.M2.CARDDEMO.EXPORT.DATA CLUSTER PURGE
+  DELETE MATEAR.CARDDEMO.EXPORT.DATA CLUSTER PURGE
   SET MAXCC = 0
   
-  DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.EXPORT.DATA) -
+  DEFINE CLUSTER (NAME(MATEAR.CARDDEMO.EXPORT.DATA) -
                   INDEXED -
                   KEYS(4 28) -
                   RECORDSIZE(500 500) -
-                  CYLINDERS(10 5) -
+                  TRACKS(150 75) -
                   FREESPACE(10 10) -
                   SHAREOPTIONS(2 3)) -
-         DATA (NAME(AWS.M2.CARDDEMO.EXPORT.DATA.DATA)) -
-         INDEX (NAME(AWS.M2.CARDDEMO.EXPORT.DATA.INDEX))
+         DATA (NAME(MATEAR.CARDDEMO.EXPORT.DATA.DATA)) -
+         INDEX (NAME(MATEAR.CARDDEMO.EXPORT.DATA.INDEX))
 /*
 //* *******************************************************************
 //* STEP 2: RUN EXPORT PROGRAM
 //* *******************************************************************
 //STEP02 EXEC PGM=CBEXPORT
 //STEPLIB  DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.LOADLIB
+//         DSN=MATEAR.CARDDEMO.LOADLIB
 //*
 //* INPUT VSAM FILES
 //*
 //CUSTFILE DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS
+//         DSN=MATEAR.CARDDEMO.CUSTDATA.VSAM.KSDS
 //ACCTFILE DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS
+//         DSN=MATEAR.CARDDEMO.ACCTDATA.VSAM.KSDS
 //XREFFILE DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS
+//         DSN=MATEAR.CARDDEMO.CARDXREF.VSAM.KSDS
 //TRANSACT DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS
+//         DSN=MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS
 //CARDFILE DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS
+//         DSN=MATEAR.CARDDEMO.CARDDATA.VSAM.KSDS
 //*
 //* OUTPUT EXPORT VSAM FILE
 //*
 //EXPFILE  DD DISP=SHR,
-//         DSN=AWS.M2.CARDDEMO.EXPORT.DATA
+//         DSN=MATEAR.CARDDEMO.EXPORT.DATA
 //*
 //* SYSTEM OUTPUT
 //*

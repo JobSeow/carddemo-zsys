@@ -1,4 +1,5 @@
-//DEFGDGB JOB 'DEF GDG BASES',CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID      
+//MATEARG1 JOB 'DEF GDG BASES',CLASS=A,MSGCLASS=X,NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -22,37 +23,37 @@
 //SYSPRINT DD   SYSOUT=*                                                        
 //SYSIN    DD   *                                                               
    DEFINE GENERATIONDATAGROUP -                                                 
-   (NAME(AWS.M2.CARDDEMO.TRANSACT.BKUP) -                                       
+   (NAME(MATEAR.CARDDEMO.TRANSACT.BKUP) -
     LIMIT(5) -                                                                  
     SCRATCH -                                                                   
    )                                                                            
    IF LASTCC=12 THEN SET MAXCC=0                                                
    DEFINE GENERATIONDATAGROUP -                                                 
-   (NAME(AWS.M2.CARDDEMO.TRANSACT.DALY) -                                       
+   (NAME(MATEAR.CARDDEMO.TRANSACT.DALY) -
     LIMIT(5) -                                                                  
     SCRATCH -                                                                   
    )                                                                            
    IF LASTCC=12 THEN SET MAXCC=0                                                
    DEFINE GENERATIONDATAGROUP -                                                 
-   (NAME(AWS.M2.CARDDEMO.TRANREPT) -                                            
+   (NAME(MATEAR.CARDDEMO.TRANREPT) -
     LIMIT(5) -                                                                  
     SCRATCH -                                                                   
    )                                                                            
    IF LASTCC=12 THEN SET MAXCC=0                                                
    DEFINE GENERATIONDATAGROUP -                                                 
-   (NAME(AWS.M2.CARDDEMO.TCATBALF.BKUP) -                                       
+   (NAME(MATEAR.CARDDEMO.TCATBALF.BKUP) -
     LIMIT(5) -                                                                  
     SCRATCH -                                                                   
    )                                                                            
    IF LASTCC=12 THEN SET MAXCC=0                                                
    DEFINE GENERATIONDATAGROUP -                                                 
-   (NAME(AWS.M2.CARDDEMO.SYSTRAN) -                                             
+   (NAME(MATEAR.CARDDEMO.SYSTRAN) -
     LIMIT(5) -                                                                  
     SCRATCH -                                                                   
    )                                                                            
    IF LASTCC=12 THEN SET MAXCC=0                                                
    DEFINE GENERATIONDATAGROUP -                                                 
-   (NAME(AWS.M2.CARDDEMO.TRANSACT.COMBINED) -                                   
+   (NAME(MATEAR.CARDDEMO.TRANSACT.COMBINED) -
     LIMIT(5) -                                                                  
     SCRATCH -                                                                   
    )                                                                            

@@ -1,5 +1,6 @@
-//DEFCUST JOB 'Define Customer Data File',CLASS=A,MSGCLASS=0,
+//MATEARDC JOB 'Define Customer Data File',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -22,7 +23,7 @@
 //STEP05 EXEC PGM=IDCAMS
 //SYSPRINT DD   SYSOUT=*
 //SYSIN    DD   *
-   DELETE AWS.CCDA.CUSTDATA.CLUSTER -
+   DELETE MATEAR.CARDDEMO.CCDA.CUSTDATA.CLUSTER -
           CLUSTER                     
 /*
 //*
@@ -32,16 +33,16 @@
 //STEP05 EXEC PGM=IDCAMS
 //SYSPRINT DD   SYSOUT=*
 //SYSIN    DD   *
-   DEFINE CLUSTER (NAME(AWS.CUSTDATA.CLUSTER) - 
-          CYLINDERS(1 5) -                      
+   DEFINE CLUSTER (NAME(MATEAR.CARDDEMO.CUSTDATA.CLUSTER) -
+          TRACKS(15 75) -
           KEYS(10 0) -                          
           RECORDSIZE(500 500) -                 
           SHAREOPTIONS(1 4) -                   
           ERASE -                               
           INDEXED -                             
           ) -                                        
-          DATA (NAME(AWS.CUSTDATA.CLUSTER.DATA) -    
+          DATA (NAME(MATEAR.CARDDEMO.CUSTDATA.CLUSTER.DATA) -
           ) -                                        
-          INDEX (NAME(AWS.CUSTDATA.CLUSTER.INDEX) -  
+          INDEX (NAME(MATEAR.CARDDEMO.CUSTDATA.CLUSTER.INDEX) -
           )                                             
 /*

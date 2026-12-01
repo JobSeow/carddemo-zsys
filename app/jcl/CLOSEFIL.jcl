@@ -1,5 +1,6 @@
-//CLOSEFIL JOB 'Close files in CICS',CLASS=A,MSGCLASS=0,
+//MATEARCL JOB 'Close files in CICS',CLASS=A,MSGCLASS=X,
 // NOTIFY=&SYSUID
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -23,11 +24,11 @@
 //ISFOUT DD SYSOUT=*                                                            
 //CMDOUT DD SYSOUT=*                                                            
 //ISFIN  DD *                                                                   
- /F CICSAWSA,'CEMT SET FIL(TRANSACT ) CLO'                                      
- /F CICSAWSA,'CEMT SET FIL(CCXREF ) CLO'                                        
- /F CICSAWSA,'CEMT SET FIL(ACCTDAT ) CLO'                                       
- /F CICSAWSA,'CEMT SET FIL(CXACAIX ) CLO'                                       
- /F CICSAWSA,'CEMT SET FIL(USRSEC ) CLO'                                       
+ /F CICSTS61,'CEMT SET FIL(MARTRAN) CLO'
+ /F CICSTS61,'CEMT SET FIL(MARXREF) CLO'
+ /F CICSTS61,'CEMT SET FIL(MARACCT) CLO'
+ /F CICSTS61,'CEMT SET FIL(MARXAIX) CLO'
+ /F CICSTS61,'CEMT SET FIL(MARUSEC) CLO'
 /*      
 //*
 //* Ver: CardDemo_v1.0-15-g27d6c6f-68 Date: 2022-07-19 23:23:05 CDT

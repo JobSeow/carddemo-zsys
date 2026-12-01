@@ -1,5 +1,6 @@
-//TRANIDX JOB 'Define AIX on Transaction Master',CLASS=A,MSGCLASS=0,         
+//MATEARTX JOB 'Define AIX on Transaction Master',CLASS=A,MSGCLASS=X,
 //  NOTIFY=&SYSUID       
+/*JOBPARM LINES=999
 //******************************************************************
 //* Copyright Amazon.com, Inc. or its affiliates.                   
 //* All Rights Reserved.                                            
@@ -22,16 +23,15 @@
 //STEP20  EXEC PGM=IDCAMS                                                       
 //SYSPRINT DD  SYSOUT=*                                                         
 //SYSIN    DD  *                                                                
-   DEFINE ALTERNATEINDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX)-              
-   RELATE(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS)                    -              
+   DEFINE ALTERNATEINDEX (NAME(MATEAR.CARDDEMO.TRANSACT.VSAM.AIX)-
+   RELATE(MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS)                    -
    KEYS(26 304)                                                  -             
    NONUNIQUEKEY                                                  -              
    UPGRADE                                                       -              
    RECORDSIZE(350,350)                                           -              
-   VOLUMES(AWSHJ1)                                               -              
-   CYLINDERS(5,1))                                               -              
-   DATA (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.DATA))           -              
-   INDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.INDEX))                        
+   TRACKS(75,15))                                               -
+   DATA (NAME(MATEAR.CARDDEMO.TRANSACT.VSAM.AIX.DATA))           -
+   INDEX (NAME(MATEAR.CARDDEMO.TRANSACT.VSAM.AIX.INDEX))
 /*                                                                              
 //*-------------------------------------------------------------------*         
 //* DEFINE PATH IS USED TO RELATE THE ALTERNATE INDEX TO BASE CLUSTER           
@@ -40,8 +40,8 @@
 //SYSPRINT DD  SYSOUT=*                                                         
 //SYSIN    DD  *                                                                
   DEFINE PATH                                           -                       
-   (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.PATH)        -                       
-    PATHENTRY(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX))                               
+   (NAME(MATEAR.CARDDEMO.TRANSACT.VSAM.AIX.PATH)        -
+    PATHENTRY(MATEAR.CARDDEMO.TRANSACT.VSAM.AIX))
 /*                                                                              
 //*------------------------------------------------------------------           
 //* BUILD ALTERNATE INDEX CLUSTER                                               
@@ -50,8 +50,8 @@
 //SYSPRINT DD  SYSOUT=*                                                         
 //SYSIN    DD  *                                                                
    BLDINDEX                                                      -              
-   INDATASET(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS)                 -              
-   OUTDATASET(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX)                                
+   INDATASET(MATEAR.CARDDEMO.TRANSACT.VSAM.KSDS)                 -
+   OUTDATASET(MATEAR.CARDDEMO.TRANSACT.VSAM.AIX)
 /*  
 //*
 //* Ver: CardDemo_v1.0-15-g27d6c6f-68 Date: 2022-07-19 23:23:08 CDT
