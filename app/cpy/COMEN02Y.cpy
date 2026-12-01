@@ -25,62 +25,62 @@
            10 FILLER                       PIC 9(02) VALUE 1.
            10 FILLER                       PIC X(35) VALUE
                'Account View                       '.
-           10 FILLER                       PIC X(08) VALUE 'COACTVWC'.
+           10 FILLER                       PIC X(08) VALUE 'MARACTVC'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 2.
            10 FILLER                       PIC X(35) VALUE
                'Account Update                     '.
-           10 FILLER                       PIC X(08) VALUE 'COACTUPC'.
+           10 FILLER                       PIC X(08) VALUE 'MARACTUC'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 3.
            10 FILLER                       PIC X(35) VALUE
                'Credit Card List                   '.
-           10 FILLER                       PIC X(08) VALUE 'COCRDLIC'.
+           10 FILLER                       PIC X(08) VALUE 'MARCRDLC'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 4.
            10 FILLER                       PIC X(35) VALUE
                'Credit Card View                   '.
-           10 FILLER                       PIC X(08) VALUE 'COCRDSLC'.
+           10 FILLER                       PIC X(08) VALUE 'MARCRDSC'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 5.
            10 FILLER                       PIC X(35) VALUE
                'Credit Card Update                 '.
-           10 FILLER                       PIC X(08) VALUE 'COCRDUPC'.
+           10 FILLER                       PIC X(08) VALUE 'MARCRDUC'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 6.
            10 FILLER                       PIC X(35) VALUE
                'Transaction List                   '.
-           10 FILLER                       PIC X(08) VALUE 'COTRN00C'.
+           10 FILLER                       PIC X(08) VALUE 'MARTRN0C'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 7.
            10 FILLER                       PIC X(35) VALUE
                'Transaction View                   '.
-           10 FILLER                       PIC X(08) VALUE 'COTRN01C'.
+           10 FILLER                       PIC X(08) VALUE 'MARTRN1C'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                        PIC 9(02) VALUE 8.
            10 FILLER                       PIC X(35) VALUE
       *        'Transaction Add (Admin Only)       '.
                'Transaction Add                    '.
-           10 FILLER                       PIC X(08) VALUE 'COTRN02C'.
+           10 FILLER                       PIC X(08) VALUE 'MARTRN2C'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 9.
            10 FILLER                       PIC X(35) VALUE
                'Transaction Reports                '.
-           10 FILLER                       PIC X(08) VALUE 'CORPT00C'.
+           10 FILLER                       PIC X(08) VALUE 'MARRPT0C'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 10.
            10 FILLER                       PIC X(35) VALUE
                'Bill Payment                       '.
-           10 FILLER                       PIC X(08) VALUE 'COBIL00C'.
+           10 FILLER                       PIC X(08) VALUE 'MARBIL0C'.
            10 FILLER                       PIC X(01) VALUE 'U'.
 
            10 FILLER                       PIC 9(02) VALUE 11.
