@@ -1,37 +1,35 @@
-# ZSYS port of CardDemo (user MATEAR)
+# ZSYS environment for CardDemo (user MATEAR)
 
-Branch `zsys-port`, based on upstream `main` (59cc6c2).
+`app/` is the legacy baseline: upstream AWS CardDemo with the changes needed to run on
+the ZSYS shared mainframe, matching the MATEAR.CARDDEMO source libraries
+(CBL BMS BMSCPY CPY CSD JCL CTL ASM MACLIB PROC). Treat it as read-only. It is what
+the Java version is measured against.
 
-Commits:
-1. Earlier changes found on the mainframe (made with Codex before this port).
-2. The port: CICS names CO*/CC* -> MAR*, datasets AWS.M2 -> MATEAR, compile fixes.
+This folder holds the jobs that build the baseline, reset its data and capture its state,
+so characterization tests can be re-run against both the COBOL and the Java version.
 
-Every file in app/ on this branch is the exact content exported from the mainframe
-(MATEAR.CARDDEMO.CBL/BMS/CPY/CSD/JCL), so `git diff main zsys-port` shows what is really there.
+## Build
+- MARCOMP.jcl   assembles the BMS maps and compiles the CICS programs (ZSYS procs DFHMAPS, CICSCOBC)
+- MARBCOMP.jcl  assembles/compiles and links the batch programs into MATEAR.CARDDEMO.LOADLIB
 
-- MAPPING.csv  every old -> new name
-- marify.py    the renaming script
-- mkdata.py    generates MARDATA.jcl from app/data/EBCDIC
-- MARCOMP.jcl  compiles all maps and programs with the ZSYS procs
-- MARDATA.jcl  defines and loads the VSAM files
-- MAREXPRT.jcl exports all source members to one file for download
+## Test data (fixtures)
+- MARDATA.jcl   deletes, defines and loads the online VSAM files (account, card, xref, customer, transactions)
+- MARBSET.jcl   builds the batch input files (reference data, daily transactions, DATEPARM)
 
-## Batch port (synced from the mainframe 2026-12-02)
+Running both puts the files back to a known starting state.
 
-After the port above, the batch side was ported on the mainframe and is now in this repo.
-It was checked by exporting all 10 MATEAR.CARDDEMO source libraries
-(CBL BMS BMSCPY CPY CSD JCL CTL ASM MACLIB PROC) and diffing every member.
+## Capture
+- MAREXPRT.jcl  copies the CBL, BMS, CPY, CSD and JCL libraries into one sequential file for download
 
-- app/jcl (27 jobs) and app/proc/TRANREPT.prc: AWS.M2 -> MATEAR datasets, MATEARxx job
-  names, MSGCLASS=X, /*JOBPARM, CYL -> TRK space, CICS file names in CLOSEFIL/OPENFIL
-  (CICSTS61, MAR*), TRANREPT end date 2026-12-31
-- app/asm/MVSWAIT.asm: comment trimmed so column 72 is blank (it was read as a continuation)
-- app/ctl/REPROCT.ctl: comments moved off column 1 so `/*` isn't read as a JCL delimiter
-- app/cpy/CUSTREC.cpy, CSLKPCDY.cpy: TAB characters replaced by one space, as on the mainframe
-- MARBUPL.jcl  uploads the ported batch JCL, MARBSET and MARBCOMP (IEBUPDTE)
-- MARBSET.jcl  builds the batch input files (reference data, daily transactions, DATEPARM)
-- MARBCOMP.jcl assembles/compiles and links the batch programs into MATEAR.CARDDEMO.LOADLIB
+## Reference
+- MAPPING.csv   upstream name -> ZSYS name for every CICS transaction, program, mapset and file.
+  ZSYS only allows MAR* names, so the Java version must keep these names.
 
-Known mainframe quirks not mirrored here: BMSCPY(COADM01) holds both the COADM1 and COBIL0
-maps and there is no BMSCPY(COBIL00); the pre-rename CO* programs and maps are still in
-CBL/BMS next to the MAR* ones (identical to upstream).
+## Notes
+- MATEAR has no USS (OpenMVS) access, so there is no SSH or Unix file system. Java on z/OS
+  (JZOS batch or a CICS JVM server) needs that access granted first.
+- Files are moved with IND$FILE (TN3270 file transfer). Downloads through the Mocha TN3270 app
+  have inserted stray bytes; c3270/s3270 downloads have been clean.
+- Mainframe quirks not mirrored in app/: BMSCPY(COADM01) holds both the COADM1 and COBIL0 maps
+  and there is no BMSCPY(COBIL00); the pre-rename CO* programs and maps are still in CBL/BMS
+  next to the MAR* ones (identical to upstream).
